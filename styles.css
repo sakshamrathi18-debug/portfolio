@@ -245,13 +245,6 @@ h1 { font-size: clamp(3.25rem, 7.2vw, 6.5rem); font-weight: 500; letter-spacing:
 .reach__list.is-in .reach__bar i, html:not(.js) .reach__bar i { transform: scaleX(var(--w)); }
 .reach__list b { padding-inline: 16px; font-size: 0.8125rem; font-weight: 400; color: var(--ink-5); }
 .reach__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 24px; }
-.mkt__cards { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.mkt__cards li > div { padding: 20px; }
-.mkt__cards li:nth-child(2) { --i: 1; } .mkt__cards li:nth-child(3) { --i: 2; }
-.mkt__cards img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); }
-.mkt__cards img.round { border-radius: 50%; box-shadow: none; }
-.mkt__cards h3 { margin-top: 14px; }
-.mkt__cards p { margin-top: 6px; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-6); }
 
 /* builds */
 .kan { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 28px; perspective: 1400px; }
