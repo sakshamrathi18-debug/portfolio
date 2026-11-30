@@ -28,4 +28,4 @@ blinkit-bill-rs17-milk-rs84, amazon-now-bar-rs33-milk-rs63 (small item), blinkit
 300 foods with their blood sugar rise and category, exported from food-insights-dashboard/dashboard/data/spikebook.json (Rohan's readings, low-confidence rows left out). Drives the chart and the game.
 
 ## Saksham_Rathi_resume.pdf
-A copy of the resume you attached. It carries your phone number.
+Full one-page CV (Dec 2026), from projects/career/ai-job-search/cv/main_summer2027_full.typ. It carries your phone number.
