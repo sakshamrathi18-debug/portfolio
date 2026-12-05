@@ -181,7 +181,7 @@
       <header class="sec__head">
         <p class="tag">Product</p>
         <h2>the loan i designed, step by step</h2>
-        <p class="sub">a new lending vertical at <img class="inline-logo" src="assets/logos/golden-legand-dark.svg" width="146" height="49" alt="Golden Legand">, from idea to go-live. <span class="d-only">keep scrolling.</span></p>
+        <p class="sub">a new lending vertical at <img class="inline-logo" src="assets/logos/golden-legand-dark.svg" width="146" height="49" alt="Golden Legand">, from idea to go-live. tap a step below.</p>
       </header>
 
       <div class="flow__body">
@@ -373,6 +373,12 @@
             <p>543 health reels turned into a searchable blood sugar dashboard with the claude api.</p>
             <div class="kcard__acts"><a href="https://food-insights-dashboard.vercel.app" target="_blank" rel="noopener">open the live site</a><button type="button" data-ask>Ask about this</button></div></div>
           </li>
+          <li class="kcard win" data-card="The sugar game" data-rise>
+            <span class="win__bar"><i></i><i></i><i></i><span>sugar-game.app</span><b>x</b></span>
+            <div class="kcard__body"><h4>which one spikes sugar more?</h4>
+            <p>a five-round game on real glucose readings from spike book. pick the food that spikes more.</p>
+            <div class="kcard__acts"><button type="button" data-dlg="spike">play the game</button><button type="button" data-ask>Ask about this</button></div></div>
+          </li>
           <li class="kcard win" data-card="Kanban Board" data-rise>
             <span class="win__bar"><i></i><i></i><i></i><span>kanban-board.app</span><b>x</b></span>
             <button class="kcard__shot" type="button" data-open="kanban" aria-label="Open the Kanban Board screenshots"><img src="assets/screens/kanban-board.png" width="1210" height="760" alt="Kanban Board, a Mac app with four columns of cards" loading="lazy"></button>
@@ -393,6 +399,13 @@
             <div class="kcard__body"><h4>startup graveyard</h4>
             <p>a record of indian ai startups that shut down, and why.</p>
             <div class="kcard__acts"><a href="https://startup-graveyard-ten.vercel.app" target="_blank" rel="noopener">open the live site</a><button type="button" data-ask>Ask about this</button></div></div>
+          </li>
+          <li class="kcard win" data-card="Blinkit vs Amazon Now" data-rise>
+            <span class="win__bar"><i></i><i></i><i></i><span>teardown.numbers</span><b>x</b></span>
+            <button class="kcard__shot" type="button" data-dlg="teardown" aria-label="Open the Blinkit vs Amazon Now teardown"><img src="assets/work/blinkit-bill-rs17-milk-rs84.png" width="1080" height="575" alt="Blinkit bill showing ₹84 to pay for a ₹17 item" loading="lazy"></button>
+            <div class="kcard__body"><h4>blinkit vs amazon now</h4>
+            <p>both apps, same address, same evening. ₹67 in fees on ₹17 milk, and identical products at nearly the same price.</p>
+            <div class="kcard__acts"><button type="button" data-dlg="teardown">see the teardown</button><button type="button" data-ask>Ask about this</button></div></div>
           </li>
         </ul>
       </div>
@@ -419,8 +432,100 @@
   </div>
 </section>
 
-<!-- ============ PLAY ============ -->
-<section class="sec game" id="spike">
+<!-- ============ ABOUT ============ -->
+<section class="sec about" id="about">
+  <header class="sec__head" data-rise>
+    <p class="tag">About</p>
+    <h2>the short version</h2>
+  </header>
+  <div class="about__desk">
+    <span class="folderstack folderstack--l" aria-hidden="true"></span>
+    <span class="folderstack folderstack--r" aria-hidden="true"></span>
+    <article class="win notes" data-rise>
+      <div class="win__bar win__bar--notes"><i></i><i></i><i></i><span>notes</span><b>x</b></div>
+      <div class="notes__pad">
+        <p>i’m saksham. i’m doing my mba at university business school, panjab university, class of 2028.</p>
+        <p>before this i worked in fintech. at golden legand i <mark>designed a lending product from scratch</mark> and wrote 10+ PRDs. at okcredit i ran the campaigns that took daily investment <mark>from ₹75L to ₹3.75 Cr</mark>. at goodspace i did 20+ user interviews before launch.</p>
+        <p>i also build things myself: four working products so far. a prototype settles an argument faster than a deck.</p>
+        <p>outside class i coordinate summer placements for 200+ students, do cases in the consulting club, and write product and brand teardowns on linkedin.</p>
+        <p>i’m looking for <mark>a summer internship in product or marketing</mark>.</p>
+        <p class="notes__sign"><span>saksham,<small>chandigarh</small></span><b>saksham</b></p>
+      </div>
+    </article>
+  </div>
+
+  <div class="wrap about__more">
+    <div class="win term" data-rise>
+      <div class="win__bar win__bar--dark"><i></i><i></i><i></i><span>what-i-moved.txt</span><b>x</b></div>
+      <table class="term__table">
+        <caption>$ cat what-i-moved.txt</caption>
+        <thead><tr><th scope="col">metric</th><th scope="col">before</th><th scope="col">after</th><th scope="col">where</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">daily investment volume</th><td>₹75L</td><td>₹3.75 Cr</td><td>okcredit</td></tr>
+          <tr><th scope="row">loan approval conversion</th><td>65%</td><td>78%</td><td>golden legand</td></tr>
+          <tr><th scope="row">onboarding completion</th><td>42%</td><td>68%</td><td>goodspace</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="faq" data-rise>
+      <details><summary>what roles are you looking for?</summary><p>a summer internship in product or marketing.</p></details>
+      <details><summary>what have you actually shipped?</summary><p>a lending vertical at golden legand that has disbursed ₹30 Cr, and four products of my own: spike book, a mac kanban app, a desk dashboard and startup graveyard.</p></details>
+      <details><summary>do you write code?</summary><p>i’m not an engineer. i build working products with claude code and the claude api, and i use sql, power bi and excel for analysis.</p></details>
+      <details><summary>where are you studying?</summary><p>mba at university business school, panjab university, chandigarh, class of 2028. before that, a bba from ggdsd college in 2023.</p></details>
+      <details><summary>how do i reach you?</summary><p>email is fastest: <a class="link" data-mail href="mailto:sakshamrathi4@gmail.com">sakshamrathi4@gmail.com</a>. linkedin works too.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CONTACT ============ -->
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot__cta">
+      <h2>let’s talk</h2>
+      <p class="sub">i’m looking for a summer internship in product or marketing. email is the fastest way to reach me.</p>
+      <div class="hero__acts">
+        <span><a class="aqua aqua--blue" data-mail href="mailto:sakshamrathi4@gmail.com">get in touch</a><small>sakshamrathi4@gmail.com</small></span>
+        <span><a class="aqua" href="https://www.linkedin.com/in/saksham-rathi" target="_blank" rel="noopener">linkedin</a><small>in/saksham-rathi</small></span>
+        <span><a class="aqua" href="assets/Saksham_Rathi_resume.pdf" data-open="resume">view resume</a><small>one page</small></span>
+      </div>
+    </div>
+    <div class="foot__cols">
+      <div><b>work</b><a href="#work">experience</a><a href="#loan">the loan flow</a><a href="#growth">okcredit growth</a></div>
+      <div><b>marketing</b><a href="#marketing">linkedin posts</a><a href="#teardown">blinkit vs amazon now</a></div>
+      <div><b>builds</b><a href="#built">things i built</a><a href="#spike">the sugar game</a></div>
+      <div><b>note</b><span>logos belong to their owners and mark where i worked or studied.</span></div>
+    </div>
+    <div class="foot__name" data-pixels="saksham" aria-hidden="true"></div>
+    <p class="foot__fine">saksham rathi, chandigarh, 2026</p>
+  </div>
+</footer>
+
+<nav class="macdock" data-dock aria-label="Dock">
+  <a class="macdock__item" href="#work" data-tip="work" aria-label="Work experience"><span class="di">💼</span></a>
+  <button class="macdock__item" type="button" data-open="golden" data-tip="golden legand" aria-label="Golden Legand"><span class="di di--dark"><img src="assets/logos/golden-legand-light.svg" width="146" height="49" alt=""></span></button>
+  <a class="macdock__item" href="#growth" data-tip="okcredit growth" aria-label="OkCredit growth"><span class="di"><img src="assets/logos/okcredit.jpg" width="160" height="160" alt=""></span></a>
+  <a class="macdock__item" href="#marketing" data-tip="marketing" aria-label="Marketing"><span class="di di--blue">📣</span></a>
+  <a class="macdock__item" href="#built" data-tip="builds" aria-label="Builds"><span class="di"><img src="assets/logos/kanban-icon.png" width="160" height="160" alt=""></span></a>
+  <a class="macdock__item" href="#spike" data-tip="the sugar game" aria-label="The sugar game"><span class="di di--dark">🍩</span></a>
+  <a class="macdock__item" href="#teardown" data-tip="teardown" aria-label="Teardown"><span class="di di--yellow">🛒</span></a>
+  <a class="macdock__item" href="#about" data-tip="about" aria-label="About"><span class="di di--notes">📝</span></a>
+  <span class="macdock__sep" aria-hidden="true"></span>
+  <a class="macdock__item" href="assets/Saksham_Rathi_resume.pdf" data-open="resume" data-tip="resume" aria-label="View resume"><span class="di">📄</span></a>
+  <a class="macdock__item" data-mail href="mailto:sakshamrathi4@gmail.com" data-tip="get in touch" aria-label="Get in touch"><span class="di di--blue">✉️</span></a>
+  <a class="macdock__item" href="https://www.linkedin.com/in/saksham-rathi" target="_blank" rel="noopener" data-tip="linkedin" aria-label="LinkedIn"><span class="di di--li">in</span></a>
+  <button class="macdock__item" type="button" data-trash data-tip="reopen closed windows" aria-label="Reopen closed windows"><span class="di">🗑️</span><b class="macdock__badge" data-trash-n hidden>0</b></button>
+</nav>
+
+<dialog class="qt" id="qt" aria-label="Video player">
+  <div class="qt__bar"><button type="button" data-close aria-label="Close video"></button><i></i><i></i><span data-qt-title>video</span></div>
+  <video controls playsinline></video>
+</dialog>
+<dialog class="file file--sec" id="spike" data-win aria-label="The sugar game">
+  <div class="win__bar file__bar"><i></i><i></i><i></i><span>sugar-game.app</span><button class="file__x" type="button" data-close>close</button></div>
+  <section class="sec game">
   <div class="wrap game__in" data-game>
     <div class="game__head" data-rise>
       <p class="tag">Play</p>
@@ -446,8 +551,11 @@
     </div>
   </div>
 </section>
+</dialog>
 
-<section class="sec tear" id="teardown">
+<dialog class="file file--sec" id="teardown" data-win aria-label="Blinkit vs Amazon Now teardown">
+  <div class="win__bar file__bar"><i></i><i></i><i></i><span>blinkit-vs-amazon-now.numbers</span><button class="file__x" type="button" data-close>close</button></div>
+  <section class="sec tear">
   <div class="wrap" data-switch>
     <header class="sec__head" data-rise>
       <p class="tag">Teardown</p>
@@ -513,100 +621,8 @@
     <p class="note tear__when">Mohali, 4 November 2026. No order was placed.</p>
   </div>
 </section>
-
-
-
-<!-- ============ ABOUT ============ -->
-<section class="sec about" id="about">
-  <header class="sec__head" data-rise>
-    <p class="tag">About</p>
-    <h2>the short version</h2>
-  </header>
-  <div class="about__desk">
-    <span class="folderstack folderstack--l" aria-hidden="true"></span>
-    <span class="folderstack folderstack--r" aria-hidden="true"></span>
-    <article class="win notes" data-rise>
-      <div class="win__bar win__bar--notes"><i></i><i></i><i></i><span>notes</span><b>x</b></div>
-      <div class="notes__pad">
-        <p>i’m saksham. i’m doing my mba at university business school, panjab university, class of 2028.</p>
-        <p>before this i worked in fintech. at golden legand i <mark>designed a lending product from scratch</mark> and wrote 10+ PRDs. at okcredit i ran the campaigns that took daily investment <mark>from ₹75L to ₹3.75 Cr</mark>. at goodspace i did 20+ user interviews before launch.</p>
-        <p>i also build things myself: four working products so far. a prototype settles an argument faster than a deck.</p>
-        <p>outside class i coordinate summer placements for 200+ students, do cases in the consulting club, and write product and brand teardowns on linkedin.</p>
-        <p>i’m looking for <mark>a summer internship in product or marketing</mark>.</p>
-        <p class="notes__sign"><span>saksham,<small>chandigarh</small></span><b>saksham</b></p>
-      </div>
-    </article>
-  </div>
-
-  <div class="wrap about__more">
-    <div class="win term" data-rise>
-      <div class="win__bar win__bar--dark"><i></i><i></i><i></i><span>what-i-moved.txt</span><b>x</b></div>
-      <table class="term__table">
-        <caption>$ cat what-i-moved.txt</caption>
-        <thead><tr><th scope="col">metric</th><th scope="col">before</th><th scope="col">after</th><th scope="col">where</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">daily investment volume</th><td>₹75L</td><td>₹3.75 Cr</td><td>okcredit</td></tr>
-          <tr><th scope="row">loan approval conversion</th><td>65%</td><td>78%</td><td>golden legand</td></tr>
-          <tr><th scope="row">onboarding completion</th><td>42%</td><td>68%</td><td>goodspace</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="faq" data-rise>
-      <details><summary>what roles are you looking for?</summary><p>a summer internship in product or marketing.</p></details>
-      <details><summary>what have you actually shipped?</summary><p>a lending vertical at golden legand that has disbursed ₹30 Cr, and four products of my own: spike book, a mac kanban app, a desk dashboard and startup graveyard.</p></details>
-      <details><summary>do you write code?</summary><p>i’m not an engineer. i build working products with claude code and the claude api, and i use sql, power bi and excel for analysis.</p></details>
-      <details><summary>where are you studying?</summary><p>mba at university business school, panjab university, chandigarh, class of 2028. before that, a bba from ggdsd college in 2023.</p></details>
-      <details><summary>how do i reach you?</summary><p>email is fastest: <a class="link" data-mail href="mailto:sakshamrathi4@gmail.com">sakshamrathi4@gmail.com</a>. linkedin works too.</p></details>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<!-- ============ CONTACT ============ -->
-<footer class="foot" id="contact">
-  <div class="wrap">
-    <div class="foot__cta">
-      <h2>let’s talk</h2>
-      <p class="sub">i’m looking for a summer internship in product or marketing. email is the fastest way to reach me.</p>
-      <div class="hero__acts">
-        <span><a class="aqua aqua--blue" data-mail href="mailto:sakshamrathi4@gmail.com">get in touch</a><small>sakshamrathi4@gmail.com</small></span>
-        <span><a class="aqua" href="https://www.linkedin.com/in/saksham-rathi" target="_blank" rel="noopener">linkedin</a><small>in/saksham-rathi</small></span>
-        <span><a class="aqua" href="assets/Saksham_Rathi_resume.pdf" data-open="resume">view resume</a><small>one page</small></span>
-      </div>
-    </div>
-    <div class="foot__cols">
-      <div><b>work</b><a href="#work">experience</a><a href="#loan">the loan flow</a><a href="#growth">okcredit growth</a></div>
-      <div><b>marketing</b><a href="#marketing">linkedin posts</a><a href="#teardown">blinkit vs amazon now</a></div>
-      <div><b>builds</b><a href="#built">four products</a><a href="#spike">the sugar game</a></div>
-      <div><b>note</b><span>logos belong to their owners and mark where i worked or studied.</span></div>
-    </div>
-    <div class="foot__name" data-pixels="saksham" aria-hidden="true"></div>
-    <p class="foot__fine">saksham rathi, chandigarh, 2026</p>
-  </div>
-</footer>
-
-<nav class="macdock" data-dock aria-label="Dock">
-  <a class="macdock__item" href="#work" data-tip="work" aria-label="Work experience"><span class="di">💼</span></a>
-  <button class="macdock__item" type="button" data-open="golden" data-tip="golden legand" aria-label="Golden Legand"><span class="di di--dark"><img src="assets/logos/golden-legand-light.svg" width="146" height="49" alt=""></span></button>
-  <a class="macdock__item" href="#growth" data-tip="okcredit growth" aria-label="OkCredit growth"><span class="di"><img src="assets/logos/okcredit.jpg" width="160" height="160" alt=""></span></a>
-  <a class="macdock__item" href="#marketing" data-tip="marketing" aria-label="Marketing"><span class="di di--blue">📣</span></a>
-  <a class="macdock__item" href="#built" data-tip="builds" aria-label="Builds"><span class="di"><img src="assets/logos/kanban-icon.png" width="160" height="160" alt=""></span></a>
-  <a class="macdock__item" href="#spike" data-tip="the sugar game" aria-label="The sugar game"><span class="di di--dark">🍩</span></a>
-  <a class="macdock__item" href="#teardown" data-tip="teardown" aria-label="Teardown"><span class="di di--yellow">🛒</span></a>
-  <a class="macdock__item" href="#about" data-tip="about" aria-label="About"><span class="di di--notes">📝</span></a>
-  <span class="macdock__sep" aria-hidden="true"></span>
-  <a class="macdock__item" href="assets/Saksham_Rathi_resume.pdf" data-open="resume" data-tip="resume" aria-label="View resume"><span class="di">📄</span></a>
-  <a class="macdock__item" data-mail href="mailto:sakshamrathi4@gmail.com" data-tip="get in touch" aria-label="Get in touch"><span class="di di--blue">✉️</span></a>
-  <a class="macdock__item" href="https://www.linkedin.com/in/saksham-rathi" target="_blank" rel="noopener" data-tip="linkedin" aria-label="LinkedIn"><span class="di di--li">in</span></a>
-  <button class="macdock__item" type="button" data-trash data-tip="reopen closed windows" aria-label="Reopen closed windows"><span class="di">🗑️</span><b class="macdock__badge" data-trash-n hidden>0</b></button>
-</nav>
-
-<dialog class="qt" id="qt" aria-label="Video player">
-  <div class="qt__bar"><button type="button" data-close aria-label="Close video"></button><i></i><i></i><span data-qt-title>video</span></div>
-  <video controls playsinline></video>
 </dialog>
+
 <dialog class="file" id="file" aria-labelledby="file-title">
   <div class="win__bar file__bar"><i></i><i></i><i></i><span>saksham’s files</span><button class="file__x" type="button" data-close>close</button></div>
   <div class="file__body" data-file></div>

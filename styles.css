@@ -152,8 +152,7 @@ h1 { font-size: clamp(3.25rem, 7.2vw, 6.5rem); font-weight: 500; letter-spacing:
 /* loan flow */
 .flow { border-top: 1px dashed var(--ink-3); }
 .flow__pin { padding-block: 110px; }
-.flow.is-pinned { height: 400vh; }
-.flow.is-pinned .flow__pin { position: sticky; top: var(--nav); height: calc(100dvh - var(--nav)); padding-block: 20px; display: grid; align-items: center; overflow: clip; }
+.flow.is-pinned .flow__pin { position: relative; min-height: calc(100dvh - var(--nav)); padding-block: 20px; display: grid; align-items: center; overflow: clip; }
 .flow__in { display: grid; gap: 28px; }
 .flow .sec__head { margin-bottom: 0; }
 .flow.is-pinned .sec__head h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
@@ -881,57 +880,45 @@ html:not(.js) .wdg__viz i { transform: none; opacity: 1; }
 .thing.me { width: 8.5em; cursor: pointer; }
 .thing.me img { display: block; width: 100%; height: auto; filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3)); }
 
-/* version A v2: framed desk. fuller edges you can drag, a dock that reads as tappable */
+/* phone banner, after heyclicky's mobile page: a still strip of small things above the name, then one video window. nothing moves, so the page scrolls freely */
 @media (max-width: 40rem) {
-  .hero .stage { position: absolute; inset: 0 0 auto 0; height: calc(100svh - var(--nav)); min-height: 640px; margin: 0; font-size: 10px; order: 0; }
-  .hero .stage__tilt { position: absolute; inset: 0; display: block; }
-  .hero .thing { position: absolute; left: var(--ml); top: var(--mt); transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--mr, 0deg)) scale(var(--s, 1)); transition: transform 220ms var(--ease-out), opacity 420ms var(--ease-out); }
-  .hero .thing:not(.dock) { touch-action: none; animation: bob 5s ease-in-out infinite; animation-delay: calc(var(--d) * -1.3s); }
-  .hero .thing.is-held { --s: 1.08; animation-play-state: paused; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.3)); }
-  .js .hero .stage:not(.is-dealt) .thing { opacity: 0; transform: translateY(30px) rotate(var(--mr, 0deg)); }
-  .hero .thing.win { width: var(--mw); }
-  .hero .thing.win .cap { font-size: 11px; }
-  .hero .thing.kao { display: block; font-size: 13px; }
-  .hero .thing.sticker { font-size: 11px; }
-  .hero .thing.sticker--red { display: block; }
+  .hero .stage { position: static; order: 2; margin: 28px 0 0; font-size: 10px; }
+  .hero .stage__tilt { position: static; display: block; transform: none; transform-style: flat; translate: none; rotate: none; scale: none; perspective: none; }
+  .hero .stage { transform: none; perspective: none; }
+  .hero .thing { display: none !important; }
+  .hero .thing:is(.sticker, .me, .dock[data-open="ubs"], .dock[data-open="gamla"], .dock[data-open="resume"], .win[data-open="covers"]:not(.win[data-open="covers"] ~ .win[data-open="covers"])) { display: block !important; position: absolute; left: var(--ml); top: var(--mt); transform: rotate(var(--mr, 0deg)); animation: none; }
+  /* top band, things bleed off the screen edge like a real desk */
+  .hero .thing.dock[data-open="gamla"] { --ml: 5%; --mt: 34px; --mr: -8deg; width: auto; }
+  .hero .thing.sticker:not(.sticker--red) { --ml: 19%; --mt: 22px; --mr: 3deg; font-size: 11px; }
+  .hero .thing.dock[data-open="resume"] { --ml: 38%; --mt: 72px; --mr: 0deg; width: auto; font-size: 16px; }
+  .hero .thing.win[data-open="covers"] { --ml: 58%; --mt: 10px; --mr: 4deg; width: 88px; }
+  .hero .thing.me { --ml: 84%; --mt: 4px; --mr: 6deg; width: 96px; }
+  /* beside the name, half off screen */
+  .hero .thing.dock[data-open="ubs"] { --ml: -4%; --mt: 124px; --mr: -6deg; width: auto; }
+  .hero .thing.dock[data-open="ubs"] .dock__tile { width: 58px; height: 58px; border-radius: 14px; }
+  .hero .thing.sticker--red { --ml: 80%; --mt: 132px; --mr: 5deg; font-size: 11px; }
+  .hero .thing.dock .dock__tile { width: 46px; height: 46px; border-radius: 12px; }
+  .hero .thing:is(.dock, .win:not(.vid)) .cap { display: none; }
+  .js .hero .stage:not(.is-dealt) .thing { opacity: 0; }
 
-  /* top band */
-  .thing[data-open="kanban"] { --ml: -6%; --mt: 4%; --mr: -5deg; --mw: 195px; }
-  .hero .thing.win[data-open="covers"] { --ml: 68%; --mt: 2%; --mr: 6deg; --mw: 112px; }
-  .thing.sticker:not(.sticker--red) { --ml: 33%; --mt: 19%; --mr: 4deg; }
-  .stage__tilt > p.kao:nth-of-type(2) { --ml: 4%; --mt: 26%; --mr: -4deg; }
-  /* bottom band */
-  .hero .thing.win[data-open="spike"] { display: block; --ml: -3%; --mt: 65%; --mr: -3deg; --mw: 175px; }
-  .thing.sticker--red { --ml: 48%; --mt: 63%; --mr: 6deg; }
-  .hero .thing.me { --ml: 70%; --mt: 69%; --mr: -4deg; width: 92px; }
-  .stage__tilt > p.kao:nth-of-type(3) { --ml: 68%; --mt: 26%; --mr: 3deg; }
-  .stage__tilt > p.kao:last-of-type, .thing[data-open="covers"] ~ .thing[data-open="covers"], .thing[href="#spike"], .thing[href="#teardown"], .thing[data-open="resume"], .thing--m { display: none !important; }
+  /* the one window: centred, flat, poster plus a play pill */
+  .hero .thing.vid { display: block !important; position: relative; width: 100%; max-width: 360px; margin: 0 auto; transform: none; animation: none; }
+  .hero .thing.vid .win__bar { display: none; }
+  .hero .thing.vid > video { border: 1.5px solid #000; border-radius: 18px; aspect-ratio: 16 / 10; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); }
+  .hero .thing.vid .cap { font-size: 11px; margin-top: 8px; }
+  .hero .thing.vid::after { content: "\25B6\FE0E  play video"; position: absolute; left: 50%; top: 52%; translate: -50% -50%; padding: 9px 18px; border-radius: 999px; background: rgba(0, 0, 0, 0.42); border: 1.5px solid rgba(255, 255, 255, 0.7); color: #fff; font-size: 17px; font-weight: 500; white-space: nowrap; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
 
-  /* copy in the gap */
-  .hero__copy { align-content: start; padding-top: 33svh; min-height: calc(100svh - var(--nav)); }
-  .hero__copy h1 { font-size: 2.9rem; line-height: 1.05; white-space: nowrap; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.18); }
+  .hero__copy { order: 1; align-content: start; padding-top: 200px; min-height: 0; }
+  .hero__copy h1 { font-size: 2.9rem; line-height: 1.05; white-space: nowrap; }
   .hero__sub { font-size: 1rem; max-width: 20em; }
   .hero .hero__acts { flex-wrap: nowrap; align-items: center; gap: 10px; margin-top: 20px; }
   .hero .hero__acts > span { display: block; }
   .hero .hero__acts small { display: none; }
   .hero .hero__acts .aqua { display: inline-block; padding: 10px 18px; font-size: 0.95rem; }
-  .hero__hint { margin-top: 12px; font-size: 0.75rem; }
-  .hero .wall { position: absolute; left: 0; right: 0; top: calc(100% + 14px); justify-content: center; margin: 0; }
-  .finder { margin-top: 64px; }
-
-  /* dock: frosted bar, labels, launch bounce, press feedback */
-  .hero .stage__tilt::after { content: ""; position: absolute; left: 3%; right: 3%; bottom: 12px; height: 92px; border-radius: 24px; background: rgba(255, 255, 255, 0.22); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 10px 30px rgba(0, 0, 0, 0.18); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); z-index: -1; }
-  .hero .thing.dock { --mt: calc(100% - 96px); width: 18%; font-size: 10px; animation: launch 0.9s var(--ease-out) both; animation-delay: calc(1s + var(--i) * 0.12s); }
-  .hero .thing.dock .dock__tile { width: 52px; height: 52px; border-radius: 13px; }
-  .hero .thing.dock .cap { display: block; width: 100%; margin-top: 6px; white-space: nowrap; text-align: center; font-size: 11px; font-weight: 500; line-height: 1.2; }
-  .hero .thing.dock .cap[data-short] { font-size: 0; }
-  .hero .thing.dock .cap[data-short]::before { content: attr(data-short); font-size: 11px; }
-  .hero .thing.dock::after { content: ""; width: 4px; height: 4px; margin-top: 3px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); }
-  .hero .thing.dock:active { --s: 0.9; }
-  .thing[data-open="golden"] { --ml: 4%; --i: 0; } .thing[data-open="okcredit"] { --ml: 22.5%; --i: 1; } .thing[data-open="goodspace"] { --ml: 41%; --i: 2; } .thing[data-open="ubs"] { --ml: 59.5%; --i: 3; } .thing[data-open="gamla"] { --ml: 78%; --i: 4; }
+  .hero__hint, .hero .wall { display: none; }
+  .finder { margin-top: 40px; }
 }
 @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
-@keyframes launch { 0%, 100% { translate: 0 0; } 25% { translate: 0 -16px; } 50% { translate: 0 0; } 70% { translate: 0 -7px; } }
 @media (max-width: 40rem) and (prefers-reduced-motion: reduce) { .hero .thing { animation: none !important; } }
 
 /* phone: opened files slide up as a sheet with the desk still showing above */
@@ -979,7 +966,6 @@ html:not(.js) .wdg__viz i { transform: none; opacity: 1; }
 .stage.is-focus .thing.is-focus { z-index: 90 !important; --s: 1.35; --z: 60px; transform-origin: top left; }
 .hero:has(.stage.is-focus) .hero__copy > :not(h1, .hero__sub, .hero__acts) { opacity: 0.25; }
 @media (max-width: 40rem) {
-  .hero .thing.win.vid { display: block; --ml: -3%; --mt: 65%; --mr: -3deg; --mw: 190px; }
   .hero .thing.win[data-open="spike"] { display: none !important; }
 }
 
@@ -1028,3 +1014,9 @@ html:not(.js) .wdg__viz i { transform: none; opacity: 1; }
 .file__body:has(> .file__cover) > h2 { align-self: start; margin-top: 4px; }
 @media (max-width: 40rem) { .file__cover { width: calc(100% + 36px); height: 120px; margin: -18px -18px 2px; } .file__body > .file__cover + .file__logo { margin-top: -44px; } }
 @media (min-width: 40.01rem) { .file__body:has(> .file__shot + .file__pair) :is(.file__shot, .file__pair) img { max-height: 27dvh; } }
+
+/* the sugar game and the teardown, opened as windows from builds */
+.file--sec .sec { padding-block: 28px; }
+.file--sec .sec__head { margin-bottom: 20px; }
+@media (min-width: 40.01rem) { .file.file--sec:not(.is-full) { width: min(72rem, calc(100vw - 4rem)); } }
+.file--sec .file__bar::before, .file--sec .file__bar::after { content: none; }

@@ -231,7 +231,7 @@
       el.addEventListener('pointerdown', (e) => {
         el.style.zIndex = ++top;
         s.moved = 0;
-        if (!fine && e.pointerType !== 'mouse' && (wide() || el.classList.contains('dock'))) return;
+        if (!fine && e.pointerType !== 'mouse') return; // no touch drag: it fought page scrolling on phones
         cancelAnimationFrame(s.raf);
         s.id = e.pointerId; s.px = e.clientX; s.py = e.clientY; s.vx = s.vy = 0;
         el.setPointerCapture(e.pointerId);
@@ -349,7 +349,7 @@
   if (flow) {
     const panels = $$('.flow__panels > li', flow), lines = $$('.flow__lines li', flow);
     const desk = $('.flow__desk', flow), sheet = $('[data-sheet]', flow), rail = $('.rail', flow), stops = $$('.rail button', flow);
-    const pinned = () => wide() && !still && innerHeight >= 440;
+    const pinned = () => wide() && innerHeight >= 440; // one-screen slide; the step buttons move it, not scrolling. phones keep the stacked timeline
     const fitBox = $('.flow__in', flow), pin = $('.flow__pin', flow);
     /* shrink the pinned slide to whatever height the screen has, so the progress bar is never cut off */
     const fit = () => {
@@ -360,7 +360,6 @@
     };
     addEventListener('resize', () => { requestAnimationFrame(fit); });
     addEventListener('load', fit);
-    const span = () => flow.offsetHeight - (innerHeight - NAV);
     let last = -1;
     const draw = (s, p) => {
       rail.style.setProperty('--f', p.toFixed(3));
@@ -379,13 +378,9 @@
       flow.classList.toggle('is-pinned', on);
       if (on !== was) fit();
       if (!on) { last = -1; sheet.style.removeProperty('--p'); return; }
-      const p = clamp((NAV - flow.getBoundingClientRect().top) / span(), 0, 1);
-      draw(Math.min(5, Math.floor(p * 6)), p);
+      if (last < 0) draw(0, 0);
     };
-    stops.forEach((b, i) => b.addEventListener('click', () => {
-      const y = flow.getBoundingClientRect().top + scrollY - NAV + (span() * (i + 0.5)) / 6;
-      scrollTo({ top: y, behavior: 'smooth' });
-    }));
+    stops.forEach((b, i) => b.addEventListener('click', () => draw(i, i / 5)));
   }
 
   /* ================= one scroll loop: progress, parallax, ticker, banner drift ================= */
@@ -398,7 +393,7 @@
     flowTick();
     if (dock) {
       const fr = flow && flow.classList.contains('is-pinned') ? flow.getBoundingClientRect() : null;
-      const inFlow = fr && fr.top <= NAV + 1 && fr.bottom >= NAV + 160;
+      const inFlow = fr && fr.top < innerHeight * 0.6 && fr.bottom > innerHeight * 0.4; // keep the dock off the step buttons
       const atEnd = foot && foot.getBoundingClientRect().top < innerHeight - 80;
       dock.classList.toggle('is-up', (y > innerHeight * 0.45 || !!$('.win.is-closed')) && !inFlow && !atEnd);
     }
@@ -809,12 +804,21 @@
   }
 
   /* videos: hover plays quietly, click opens the player at full volume */
+  /* the sugar game and the teardown live in their own windows; links to #spike and #teardown open them */
+  $$('dialog[data-win]').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }));
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"], [data-dlg]');
+    const d = a && document.getElementById(a.dataset.dlg || a.getAttribute('href').slice(1));
+    if (!d || !d.hasAttribute('data-win') || (a._s && a._s.moved >= 6)) return;
+    e.preventDefault();
+    d.showModal();
+  }, true);
+
   const qt = $('#qt'), qtv = qt && $('video', qt);
   if (qt) {
     $$('[data-video]').forEach((b) => {
       const v = $('video', b);
       const inStage = stage && stage.contains(b);
-      if (inStage && !fine) { v.muted = true; v.play().catch(() => {}); } // phones: a silent loop so the window looks alive
       b.addEventListener('mouseenter', () => {
         if (!fine) return;
         if (inStage) { stage.classList.add('is-focus'); b.classList.add('is-focus'); }
@@ -827,7 +831,7 @@
       b.addEventListener('click', () => {
         if (b._s && b._s.moved >= 6) return; // it was a drag, not a click
         const t = v.currentTime;
-        if (!inStage || fine) v.pause();
+        v.pause();
         b.classList.remove('is-playing', 'is-focus'); stage && stage.classList.remove('is-focus');
         $('[data-qt-title]', qt).textContent = b.dataset.title || 'video';
         qtv.src = b.dataset.video; qtv.muted = false; qtv.volume = 1;
