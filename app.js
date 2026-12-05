@@ -528,11 +528,9 @@
       ['Copying data between tabs. Filling the same form twice. “Can’t an AI agent just do this?”', 430, 'other'],
       ['My ₹129 cart cost more than a ₹149 one.', 360, 'product'],
     ];
-    const list = $('.reach__list', reach), more = $('[data-more]', reach), filters = $$('[data-f]', reach);
-    let f = 'all', all = false;
+    const list = $('.reach__list', reach);
     const draw = () => {
-      const rows = posts.filter((p) => f === 'all' || p[2] === f), shown = all ? rows : rows.slice(0, 6);
-      list.replaceChildren(...shown.map((p, n) => {
+      list.replaceChildren(...posts.slice(0, 3).map((p, n) => {
         const li = document.createElement('li');
         li.className = 'win';
         li.style.setProperty('--rot', [-1.2, 0.8, -0.5, 1.1, -0.9, 0.6][n % 6] + 'deg');
@@ -543,12 +541,7 @@
         li.children[3].textContent = p[1].toLocaleString('en-IN') + ' views';
         return li;
       }));
-      more.hidden = rows.length <= 6;
-      more.textContent = all ? 'show fewer' : 'show all ' + rows.length;
-      if (list.classList.contains('is-in')) { list.classList.remove('is-in'); requestAnimationFrame(() => requestAnimationFrame(() => list.classList.add('is-in'))); }
     };
-    filters.forEach((b) => b.addEventListener('click', () => { f = b.dataset.f; all = false; filters.forEach((x) => x.setAttribute('aria-pressed', x === b)); draw(); }));
-    more.addEventListener('click', () => { all = !all; draw(); });
     draw();
   }
 
