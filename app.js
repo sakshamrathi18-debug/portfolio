@@ -83,7 +83,7 @@
     if (chart) drawSpikes(chart).catch(() => {});
     file.showModal();
     file.scrollTop = 0;
-    if (still || !from) return;
+    if (still || !from || !wide()) return; // phones get the slide-up sheet instead
     const a = from.getBoundingClientRect(), b = file.getBoundingClientRect();
     const dx = a.left + a.width / 2 - (b.left + b.width / 2), dy = a.top + a.height / 2 - (b.top + b.height / 2);
     file.animate([
@@ -95,6 +95,32 @@
     if (e.target === file || e.target.closest('[data-close]')) file.close();
   });
   file.addEventListener('close', () => file.classList.remove('is-full'));
+
+  /* phone sheet: a close button in thumb reach, and pull down from the top to dismiss */
+  const done = document.createElement('button');
+  done.type = 'button'; done.className = 'file__done'; done.dataset.close = ''; done.textContent = 'close';
+  file.append(done);
+  let pullY = null, pull = 0;
+  file.addEventListener('touchstart', (e) => {
+    pull = 0;
+    pullY = !wide() && !file.classList.contains('is-full') && file.scrollTop <= 0 ? e.touches[0].clientY : null;
+  }, { passive: true });
+  file.addEventListener('touchmove', (e) => {
+    if (pullY === null) return;
+    pull = e.touches[0].clientY - pullY;
+    if (pull <= 0) { file.style.translate = ''; return; }
+    e.preventDefault();
+    file.style.transition = 'none';
+    file.style.translate = `0 ${pull}px`;
+  }, { passive: false });
+  file.addEventListener('touchend', () => {
+    if (pullY === null) return;
+    pullY = null;
+    file.style.transition = 'translate 0.25s ease-out';
+    if (pull < 110) { file.style.translate = ''; return; }
+    file.style.translate = '0 100%';
+    setTimeout(() => { file.close(); file.style.translate = ''; file.style.transition = ''; }, 240);
+  });
 
   /* ================= red, yellow, green: the window buttons work ================= */
   const trashN = $('[data-trash-n]');
@@ -160,7 +186,7 @@
   if (stage) {
     const tilt = $('[data-tilt]', stage);
     let top = 20;
-    if (!fine) { const hint = $('[data-hint]', stage); if (hint) hint.textContent = 'tap a window to open it.'; }
+    if (!fine) { const hint = $('[data-hint]'); if (hint) hint.textContent = 'drag things around. tap one to open it.'; }
     requestAnimationFrame(() => {
       stage.classList.add('is-dealing', 'is-dealt');
       setTimeout(() => stage.classList.remove('is-dealing'), 1300);
@@ -205,7 +231,7 @@
       el.addEventListener('pointerdown', (e) => {
         el.style.zIndex = ++top;
         s.moved = 0;
-        if (!fine && e.pointerType !== 'mouse') return;
+        if (!fine && e.pointerType !== 'mouse' && (wide() || el.classList.contains('dock'))) return;
         cancelAnimationFrame(s.raf);
         s.id = e.pointerId; s.px = e.clientX; s.py = e.clientY; s.vx = s.vy = 0;
         el.setPointerCapture(e.pointerId);
@@ -307,7 +333,7 @@
         setInterval(go, 4600);
       }
     }
-    const wallBtns = $$('[data-wall] button', hero);
+    const wallBtns = $$('[data-w]', hero);
     const setWall = (w) => {
       hero.dataset.wall = w;
       wallBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === w));
@@ -780,5 +806,37 @@
       btn.textContent = 'Now email Saksham';
       mail();
     });
+  }
+
+  /* videos: hover plays quietly, click opens the player at full volume */
+  const qt = $('#qt'), qtv = qt && $('video', qt);
+  if (qt) {
+    $$('[data-video]').forEach((b) => {
+      const v = $('video', b);
+      const inStage = stage && stage.contains(b);
+      if (inStage && !fine) { v.muted = true; v.play().catch(() => {}); } // phones: a silent loop so the window looks alive
+      b.addEventListener('mouseenter', () => {
+        if (!fine) return;
+        if (inStage) { stage.classList.add('is-focus'); b.classList.add('is-focus'); }
+        v.preload = 'auto'; v.muted = false; v.volume = 0.15;
+        // browsers only allow sound after the visitor has clicked something on the page
+        v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+        b.classList.add('is-playing');
+      });
+      b.addEventListener('mouseleave', () => { v.pause(); b.classList.remove('is-playing', 'is-focus'); stage && stage.classList.remove('is-focus'); });
+      b.addEventListener('click', () => {
+        if (b._s && b._s.moved >= 6) return; // it was a drag, not a click
+        const t = v.currentTime;
+        if (!inStage || fine) v.pause();
+        b.classList.remove('is-playing', 'is-focus'); stage && stage.classList.remove('is-focus');
+        $('[data-qt-title]', qt).textContent = b.dataset.title || 'video';
+        qtv.src = b.dataset.video; qtv.muted = false; qtv.volume = 1;
+        qtv.addEventListener('loadedmetadata', () => { qtv.currentTime = t; }, { once: true });
+        qt.showModal();
+        qtv.play().catch(() => {});
+      });
+    });
+    qt.addEventListener('click', (e) => { if (e.target === qt || e.target.closest('[data-close]')) qt.close(); });
+    qt.addEventListener('close', () => qtv.pause());
   }
 })();

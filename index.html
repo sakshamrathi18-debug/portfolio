@@ -42,12 +42,6 @@
   <div class="stage" data-stage>
     <div class="stage__tilt" data-tilt>
 
-      <button class="thing win" type="button" data-thing data-open="desk" style="--l:5%;--t:5%;--r:-3deg;--d:1;--w:15em">
-        <span class="win__bar"><i></i><i></i><i></i><b>x</b></span>
-        <img src="assets/screens/desk.png" width="1440" height="900" alt="Desk Dashboard, a clock and planner I built">
-        <span class="cap">desk-dashboard.png</span>
-      </button>
-
       <p class="thing sticker" data-thing style="--l:25%;--t:6%;--r:5deg;--d:2"><span>hello<br><small>my name is</small></span><b>saksham</b></p>
 
       <button class="thing win" type="button" data-thing data-open="kanban" style="--l:39%;--t:3%;--r:1deg;--d:3;--w:13em">
@@ -56,8 +50,18 @@
         <span class="cap">kanban-board.app</span>
       </button>
 
+      <button class="thing me" type="button" data-thing data-open="ubs" style="--l:56%;--t:9%;--r:5deg;--d:2" aria-label="Photo of Saksham, opens University Business School">
+        <img src="assets/me.png" width="420" height="335" alt="">
+      </button>
+
+      <button class="thing win vid" type="button" data-thing data-video="assets/video/spikebook.mp4" data-title="spikebook.mov" style="--l:4%;--t:5%;--r:-3deg;--d:1;--w:16em" aria-label="Play my Spike Book video, 44 seconds">
+        <span class="win__bar"><i></i><i></i><i></i><b>x</b></span>
+        <video src="assets/video/spikebook.mp4" poster="assets/video/spikebook.jpg" preload="metadata" playsinline loop muted></video>
+        <span class="cap">spikebook.mov</span>
+      </button>
+
       <p class="thing kao" data-thing style="--l:33%;--t:22%;--r:-4deg;--d:1">^ ω ^</p>
-      <p class="thing kao" data-thing style="--l:57%;--t:13%;--r:3deg;--d:2">¯\_(ツ)_/¯</p>
+      <p class="thing kao" data-thing style="--l:52%;--t:23%;--r:3deg;--d:2">¯\_(ツ)_/¯</p>
 
       <button class="thing win" type="button" data-thing data-open="covers" style="--l:68%;--t:3%;--r:2deg;--d:4;--w:9.4em">
         <span class="win__bar"><i></i><i></i><i></i><b>x</b></span>
@@ -69,7 +73,7 @@
 
       <button class="thing dock" type="button" data-thing data-open="golden" style="--l:8%;--t:37%;--r:0deg;--d:2">
         <span class="dock__tile dock__tile--dark"><img src="assets/logos/golden-legand-light.svg" width="146" height="49" alt=""></span>
-        <span class="cap">golden legand</span>
+        <span class="cap" data-short="golden">golden legand</span>
       </button>
       <button class="thing dock" type="button" data-thing data-open="okcredit" style="--l:17%;--t:47%;--r:0deg;--d:3">
         <span class="dock__tile"><img src="assets/logos/okcredit.jpg" width="160" height="160" alt=""></span>
@@ -81,7 +85,7 @@
       </button>
       <button class="thing dock" type="button" data-thing data-open="ubs" style="--l:19%;--t:27%;--r:0deg;--d:4">
         <span class="dock__tile dock__tile--round"><img src="assets/logos/pu-emblem.png" width="325" height="325" alt=""></span>
-        <span class="cap">ubs, panjab university</span>
+        <span class="cap" data-short="ubs">ubs, panjab university</span>
       </button>
 
       <a class="thing dock" data-thing data-open="resume" href="assets/Saksham_Rathi_resume.pdf" style="--l:67%;--t:63%;--r:0deg;--d:1">
@@ -364,7 +368,7 @@
           </li>
           <li class="kcard win" data-card="Spike Book" data-rise>
             <span class="win__bar"><i></i><i></i><i></i><span>spike-book.url</span><b>x</b></span>
-            <button class="kcard__shot" type="button" data-open="spike" aria-label="Open the Spike Book chart"><img src="assets/screens/spikebook.png" width="1440" height="900" alt="Spike Book home screen" loading="lazy"></button>
+            <button class="kcard__shot kcard__vid" type="button" data-video="assets/video/spikebook.mp4" data-title="spikebook.mov" aria-label="Play the Spike Book video, 44 seconds"><video src="assets/video/spikebook.mp4" poster="assets/video/spikebook.jpg" preload="none" playsinline loop></video><span class="kcard__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9.5-5.5z"/></svg>0:44</span></button>
             <div class="kcard__body"><h4>spike book</h4>
             <p>543 health reels turned into a searchable blood sugar dashboard with the claude api.</p>
             <div class="kcard__acts"><a href="https://food-insights-dashboard.vercel.app" target="_blank" rel="noopener">open the live site</a><button type="button" data-ask>Ask about this</button></div></div>
@@ -599,6 +603,10 @@
   <button class="macdock__item" type="button" data-trash data-tip="reopen closed windows" aria-label="Reopen closed windows"><span class="di">🗑️</span><b class="macdock__badge" data-trash-n hidden>0</b></button>
 </nav>
 
+<dialog class="qt" id="qt" aria-label="Video player">
+  <div class="qt__bar"><button type="button" data-close aria-label="Close video"></button><i></i><i></i><span data-qt-title>video</span></div>
+  <video controls playsinline></video>
+</dialog>
 <dialog class="file" id="file" aria-labelledby="file-title">
   <div class="win__bar file__bar"><i></i><i></i><i></i><span>saksham’s files</span><button class="file__x" type="button" data-close>close</button></div>
   <div class="file__body" data-file></div>
@@ -653,6 +661,7 @@
 </template>
 
 <template id="f-ubs">
+  <img class="file__cover" src="assets/ubs-building.jpg" width="1226" height="888" alt="The University Business School building at Panjab University, Arts Block 3">
   <img class="file__logo file__logo--icon file__logo--round" src="assets/logos/pu-emblem.png" width="325" height="325" alt="Panjab University">
   <h2 id="file-title">University Business School</h2>
   <p class="file__role">MBA, Panjab University, Chandigarh. Class of 2028.</p>
