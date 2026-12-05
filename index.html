@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 8a3 3 0 0 1 3-3h6l3 3h11a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z' fill='%235ab4f5'/%3E%3Cpath d='M3 12h26v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z' fill='%238fd0ff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261206b">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -51,7 +51,7 @@
       </button>
 
       <button class="thing me" type="button" data-thing data-open="ubs" style="--l:56%;--t:9%;--r:5deg;--d:2" aria-label="Photo of Saksham, opens University Business School">
-        <img src="assets/me.png" width="420" height="335" alt="">
+        <img src="assets/me.png" width="140" height="112" alt="">
       </button>
 
       <button class="thing win vid" type="button" data-thing data-video="assets/video/spikebook.mp4" data-title="spikebook.mov" style="--l:4%;--t:5%;--r:-3deg;--d:1;--w:16em" aria-label="Play my Spike Book video, 44 seconds">
@@ -181,7 +181,7 @@
       <header class="sec__head">
         <p class="tag">Product</p>
         <h2>the loan i designed, step by step</h2>
-        <p class="sub">a new lending vertical at <img class="inline-logo" src="assets/logos/golden-legand-dark.svg" width="146" height="49" alt="Golden Legand">, from idea to go-live. tap a step below.</p>
+        <p class="sub">a new lending vertical at <img class="inline-logo" src="assets/logos/golden-legand-dark.svg" width="146" height="49" alt="Golden Legand">, from idea to go-live. <span class="d-only">keep scrolling.</span></p>
       </header>
 
       <div class="flow__body">
@@ -352,82 +352,84 @@
   <header class="sec__head" data-rise>
     <p class="tag">Builds</p>
     <h2>things i built myself</h2>
-    <p class="sub">click a screenshot to see it properly. <span class="d-only">drag a window into the last column and it lands in your email to me.</span></p>
+    <p class="sub">click a screenshot to see it properly. scroll sideways for more.</p>
   </header>
   <div class="wrap">
     <div class="kan" data-kan>
-      <div class="kan__col kan__col--wide" data-col="shipped">
-        <h3><span class="folder folder--s" aria-hidden="true"></span>shipped</h3>
+      <div class="kan__col kan__col--wide">
         <ul class="kan__list">
           <li class="kcard win" data-card="Gamla" data-rise>
             <span class="win__bar"><i></i><i></i><i></i><span>gamla.url</span><b>x</b></span>
             <button class="kcard__shot kcard__shot--phones" type="button" data-open="gamla" aria-label="Open the Gamla screenshots"><img src="assets/screens/gamla-today.jpg" width="600" height="1300" alt="" loading="lazy"><img src="assets/screens/gamla-discover.jpg" width="600" height="1300" alt="" loading="lazy"><img src="assets/screens/gamla-plant.jpg" width="600" height="1300" alt="" loading="lazy"></button>
-            <div class="kcard__body"><h4>gamla</h4>
+            <div class="kcard__body"><h3>gamla</h3>
             <p>a plant care app for indian homes. tells you when to check the soil, one reminder a day, in english or hindi.</p>
-            <div class="kcard__acts"><a href="https://gamla.vercel.app" target="_blank" rel="noopener">open the live site</a><button type="button" data-ask>Ask about this</button></div></div>
+            <div class="kcard__acts"><a href="https://gamla.vercel.app" target="_blank" rel="noopener">open the live site</a></div></div>
           </li>
           <li class="kcard win" data-card="Spike Book" data-rise>
             <span class="win__bar"><i></i><i></i><i></i><span>spike-book.url</span><b>x</b></span>
             <button class="kcard__shot kcard__vid" type="button" data-video="assets/video/spikebook.mp4" data-title="spikebook.mov" aria-label="Play the Spike Book video, 44 seconds"><video src="assets/video/spikebook.mp4" poster="assets/video/spikebook.jpg" preload="none" playsinline loop></video><span class="kcard__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9.5-5.5z"/></svg>0:44</span></button>
-            <div class="kcard__body"><h4>spike book</h4>
+            <div class="kcard__body"><h3>spike book</h3>
             <p>543 health reels turned into a searchable blood sugar dashboard with the claude api.</p>
-            <div class="kcard__acts"><a href="https://food-insights-dashboard.vercel.app" target="_blank" rel="noopener">open the live site</a><button type="button" data-ask>Ask about this</button></div></div>
-          </li>
-          <li class="kcard win" data-card="The sugar game" data-rise>
-            <span class="win__bar"><i></i><i></i><i></i><span>sugar-game.app</span><b>x</b></span>
-            <div class="kcard__body"><h4>which one spikes sugar more?</h4>
-            <p>a five-round game on real glucose readings from spike book. pick the food that spikes more.</p>
-            <div class="kcard__acts"><button type="button" data-dlg="spike">play the game</button><button type="button" data-ask>Ask about this</button></div></div>
+            <div class="kcard__acts"><a href="https://food-insights-dashboard.vercel.app" target="_blank" rel="noopener">open the live site</a></div></div>
           </li>
           <li class="kcard win" data-card="Kanban Board" data-rise>
             <span class="win__bar"><i></i><i></i><i></i><span>kanban-board.app</span><b>x</b></span>
             <button class="kcard__shot" type="button" data-open="kanban" aria-label="Open the Kanban Board screenshots"><img src="assets/screens/kanban-board.png" width="1210" height="760" alt="Kanban Board, a Mac app with four columns of cards" loading="lazy"></button>
-            <div class="kcard__body"><h4>kanban board</h4>
+            <div class="kcard__body"><h3>kanban board</h3>
             <p>a mac app with a desktop widget. no sign-up, no ads, no data collected.</p>
-            <div class="kcard__acts"><button type="button" data-ask>Ask about this</button></div></div>
+            <div class="kcard__acts"><button type="button" data-open="kanban">see the screenshots</button></div></div>
           </li>
           <li class="kcard win" data-card="Desk Dashboard" data-rise>
             <span class="win__bar"><i></i><i></i><i></i><span>desk-dashboard.url</span><b>x</b></span>
             <button class="kcard__shot" type="button" data-open="desk" aria-label="Open the Desk Dashboard screenshot"><img src="assets/screens/desk.png" width="1440" height="900" alt="Desk Dashboard showing the time, weather and the next class" loading="lazy"></button>
-            <div class="kcard__body"><h4>desk dashboard</h4>
+            <div class="kcard__body"><h3>desk dashboard</h3>
             <p>an old phone turned into an always-on clock and planner, fed by a google sheet.</p>
-            <div class="kcard__acts"><a href="https://desk-dashboard-silk.vercel.app" target="_blank" rel="noopener">open the live site</a><button type="button" data-ask>Ask about this</button></div></div>
+            <div class="kcard__acts"><a href="https://desk-dashboard-silk.vercel.app" target="_blank" rel="noopener">open the live site</a></div></div>
           </li>
           <li class="kcard win" data-card="Startup Graveyard" data-rise>
             <span class="win__bar"><i></i><i></i><i></i><span>startup-graveyard.url</span><b>x</b></span>
             <button class="kcard__shot" type="button" data-open="graveyard" aria-label="Open the Startup Graveyard screenshot"><img src="assets/screens/graveyard.png" width="1440" height="900" alt="Startup Graveyard, a record of failed Indian AI startups" loading="lazy"></button>
-            <div class="kcard__body"><h4>startup graveyard</h4>
+            <div class="kcard__body"><h3>startup graveyard</h3>
             <p>a record of indian ai startups that shut down, and why.</p>
-            <div class="kcard__acts"><a href="https://startup-graveyard-ten.vercel.app" target="_blank" rel="noopener">open the live site</a><button type="button" data-ask>Ask about this</button></div></div>
+            <div class="kcard__acts"><a href="https://startup-graveyard-ten.vercel.app" target="_blank" rel="noopener">open the live site</a></div></div>
           </li>
           <li class="kcard win" data-card="Blinkit vs Amazon Now" data-rise>
             <span class="win__bar"><i></i><i></i><i></i><span>teardown.numbers</span><b>x</b></span>
             <button class="kcard__shot" type="button" data-dlg="teardown" aria-label="Open the Blinkit vs Amazon Now teardown"><img src="assets/work/blinkit-bill-rs17-milk-rs84.png" width="1080" height="575" alt="Blinkit bill showing ₹84 to pay for a ₹17 item" loading="lazy"></button>
-            <div class="kcard__body"><h4>blinkit vs amazon now</h4>
+            <div class="kcard__body"><h3>blinkit vs amazon now</h3>
             <p>both apps, same address, same evening. ₹67 in fees on ₹17 milk, and identical products at nearly the same price.</p>
-            <div class="kcard__acts"><button type="button" data-dlg="teardown">see the teardown</button><button type="button" data-ask>Ask about this</button></div></div>
+            <div class="kcard__acts"><button type="button" data-dlg="teardown">see the teardown</button></div></div>
           </li>
         </ul>
       </div>
-      <div class="kan__side">
-        <div class="kan__col" data-col="doing">
-          <h3><span class="folder folder--s" aria-hidden="true"></span>in progress</h3>
-          <ul class="kan__list">
-            <li class="kcard win" data-card="YouTube teardown" data-rise>
-              <span class="win__bar"><i></i><i></i><i></i><span>youtube-teardown.md</span><b>x</b></span>
-              <div class="kcard__body"><h4>youtube teardown</h4>
-              <p>measuring how hard the app pushes shorts and ads, on a phone driven by script.</p>
-              <div class="kcard__acts"><button type="button" data-ask>Ask about this</button></div></div>
-            </li>
-          </ul>
-        </div>
-        <div class="kan__col kan__col--ask" data-col="ask">
-          <h3><span class="folder folder--s" aria-hidden="true"></span>ask saksham about</h3>
-          <ul class="kan__list" aria-live="polite"></ul>
-          <p class="kan__empty">drop a window here.</p>
-          <a class="aqua aqua--blue aqua--s kan__send" data-mail href="mailto:sakshamrathi4@gmail.com">write the email</a>
-        </div>
-      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section class="sec game" id="spike">
+  <div class="wrap game__in" data-game>
+    <div class="game__head" data-rise>
+      <p class="tag">Play</p>
+      <h2>which one spikes sugar more?</h2>
+      <p class="sub">five rounds of real glucose readings from spike book, the dataset i built and checked by hand. pick one.</p>
+      <ol class="game__dots" aria-label="Rounds"><li></li><li></li><li></li><li></li><li></li></ol>
+      <p class="game__score" aria-live="polite"><span data-round>Round 1 of 5</span><span data-score></span></p>
+      <button class="aqua aqua--blue" type="button" data-next hidden>Next round</button>
+    </div>
+    <div class="game__pair">
+      <button class="plate" type="button" data-plate="0">
+        <span class="plate__in">
+          <span class="plate__face plate__front win"><span class="win__bar"><i></i><i></i><i></i><span>a.food</span><b>x</b></span><span class="plate__pic" data-pic aria-hidden="true"></span><b data-name>Tea with biscuits</b></span>
+          <span class="plate__face plate__back win"><span class="win__bar win__bar--blue"><i></i><i></i><i></i><span>result</span><b>x</b></span><i data-bname></i><b class="plate__num" data-num>+55</b><span>mg/dL rise</span><span class="plate__bar"><i></i></span><em data-verdict></em></span>
+        </span>
+      </button>
+      <button class="plate" type="button" data-plate="1">
+        <span class="plate__in">
+          <span class="plate__face plate__front win"><span class="win__bar"><i></i><i></i><i></i><span>b.food</span><b>x</b></span><span class="plate__pic" data-pic aria-hidden="true"></span><b data-name>Pizza</b></span>
+          <span class="plate__face plate__back win"><span class="win__bar win__bar--blue"><i></i><i></i><i></i><span>result</span><b>x</b></span><i data-bname></i><b class="plate__num" data-num>+22.5</b><span>mg/dL rise</span><span class="plate__bar"><i></i></span><em data-verdict></em></span>
+        </span>
+      </button>
     </div>
   </div>
 </section>
@@ -523,36 +525,6 @@
   <div class="qt__bar"><button type="button" data-close aria-label="Close video"></button><i></i><i></i><span data-qt-title>video</span></div>
   <video controls playsinline></video>
 </dialog>
-<dialog class="file file--sec" id="spike" data-win aria-label="The sugar game">
-  <div class="win__bar file__bar"><i></i><i></i><i></i><span>sugar-game.app</span><button class="file__x" type="button" data-close>close</button></div>
-  <section class="sec game">
-  <div class="wrap game__in" data-game>
-    <div class="game__head" data-rise>
-      <p class="tag">Play</p>
-      <h2>which one spikes sugar more?</h2>
-      <p class="sub">five rounds of real glucose readings from spike book, the dataset i built and checked by hand. pick one.</p>
-      <ol class="game__dots" aria-label="Rounds"><li></li><li></li><li></li><li></li><li></li></ol>
-      <p class="game__score" aria-live="polite"><span data-round>Round 1 of 5</span><span data-score></span></p>
-      <button class="aqua aqua--blue" type="button" data-next hidden>Next round</button>
-    </div>
-    <div class="game__pair">
-      <button class="plate" type="button" data-plate="0">
-        <span class="plate__in">
-          <span class="plate__face plate__front win"><span class="win__bar"><i></i><i></i><i></i><span>a.food</span><b>x</b></span><span class="plate__pic" data-pic aria-hidden="true"></span><b data-name>Tea with biscuits</b></span>
-          <span class="plate__face plate__back win"><span class="win__bar win__bar--blue"><i></i><i></i><i></i><span>result</span><b>x</b></span><i data-bname></i><b class="plate__num" data-num>+55</b><span>mg/dL rise</span><span class="plate__bar"><i></i></span><em data-verdict></em></span>
-        </span>
-      </button>
-      <button class="plate" type="button" data-plate="1">
-        <span class="plate__in">
-          <span class="plate__face plate__front win"><span class="win__bar"><i></i><i></i><i></i><span>b.food</span><b>x</b></span><span class="plate__pic" data-pic aria-hidden="true"></span><b data-name>Pizza</b></span>
-          <span class="plate__face plate__back win"><span class="win__bar win__bar--blue"><i></i><i></i><i></i><span>result</span><b>x</b></span><i data-bname></i><b class="plate__num" data-num>+22.5</b><span>mg/dL rise</span><span class="plate__bar"><i></i></span><em data-verdict></em></span>
-        </span>
-      </button>
-    </div>
-  </div>
-</section>
-</dialog>
-
 <dialog class="file file--sec" id="teardown" data-win aria-label="Blinkit vs Amazon Now teardown">
   <div class="win__bar file__bar"><i></i><i></i><i></i><span>blinkit-vs-amazon-now.numbers</span><button class="file__x" type="button" data-close>close</button></div>
   <section class="sec tear">
@@ -744,7 +716,7 @@
 </template>
 
 
-<script src="app.js"></script>
+<script src="app.js?v=20261206b"></script>
 <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
 </body>
 </html>

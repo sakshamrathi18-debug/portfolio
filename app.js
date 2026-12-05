@@ -349,7 +349,7 @@
   if (flow) {
     const panels = $$('.flow__panels > li', flow), lines = $$('.flow__lines li', flow);
     const desk = $('.flow__desk', flow), sheet = $('[data-sheet]', flow), rail = $('.rail', flow), stops = $$('.rail button', flow);
-    const pinned = () => wide() && innerHeight >= 440; // one-screen slide; the step buttons move it, not scrolling. phones keep the stacked timeline
+    const pinned = () => wide() && !still && innerHeight >= 440;
     const fitBox = $('.flow__in', flow), pin = $('.flow__pin', flow);
     /* shrink the pinned slide to whatever height the screen has, so the progress bar is never cut off */
     const fit = () => {
@@ -360,6 +360,7 @@
     };
     addEventListener('resize', () => { requestAnimationFrame(fit); });
     addEventListener('load', fit);
+    const span = () => flow.offsetHeight - (innerHeight - NAV);
     let last = -1;
     const draw = (s, p) => {
       rail.style.setProperty('--f', p.toFixed(3));
@@ -378,9 +379,13 @@
       flow.classList.toggle('is-pinned', on);
       if (on !== was) fit();
       if (!on) { last = -1; sheet.style.removeProperty('--p'); return; }
-      if (last < 0) draw(0, 0);
+      const p = clamp((NAV - flow.getBoundingClientRect().top) / span(), 0, 1);
+      draw(Math.min(5, Math.floor(p * 6)), p);
     };
-    stops.forEach((b, i) => b.addEventListener('click', () => draw(i, i / 5)));
+    stops.forEach((b, i) => b.addEventListener('click', () => {
+      const y = flow.getBoundingClientRect().top + scrollY - NAV + (span() * (i + 0.5)) / 6;
+      scrollTo({ top: y, behavior: 'smooth' });
+    }));
   }
 
   /* ================= one scroll loop: progress, parallax, ticker, banner drift ================= */
@@ -393,7 +398,7 @@
     flowTick();
     if (dock) {
       const fr = flow && flow.classList.contains('is-pinned') ? flow.getBoundingClientRect() : null;
-      const inFlow = fr && fr.top < innerHeight * 0.6 && fr.bottom > innerHeight * 0.4; // keep the dock off the step buttons
+      const inFlow = fr && fr.top <= NAV + 1 && fr.bottom >= NAV + 160;
       const atEnd = foot && foot.getBoundingClientRect().top < innerHeight - 80;
       dock.classList.toggle('is-up', (y > innerHeight * 0.45 || !!$('.win.is-closed')) && !inFlow && !atEnd);
     }
@@ -547,7 +552,19 @@
     draw();
   }
 
-  /* ================= builds: drag a card into "Ask Saksham about" ================= */
+  /* builds row: fade whichever edge still has cards past it */
+  const row = $('.built .kan__list');
+  if (row) {
+    const end = () => {
+      row.style.setProperty('--fl', row.scrollLeft > 4 ? '64px' : '0px');
+      row.style.setProperty('--fr', row.scrollLeft + row.clientWidth >= row.scrollWidth - 4 ? '0px' : '64px');
+    };
+    row.addEventListener('scroll', end, { passive: true });
+    addEventListener('resize', end);
+    end();
+  }
+
+  /* ================= contact card and mail links ================= */
   const kan = $('[data-kan]');
   let approved = false;
   const asked = () => (kan ? $$('[data-col="ask"] .kcard', kan).map((c) => c.dataset.card) : []);
@@ -595,62 +612,6 @@
     if (a.length) subject = (approved ? 'Approved. ' : '') + 'Tell me about ' + a.join(', ');
     $$('[data-mail]').forEach((el) => { el.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject); });
   };
-  if (kan) {
-    const cols = $$('[data-col]', kan), home = new Map();
-    $$('.kcard', kan).forEach((c) => home.set(c, c.parentElement));
-    const move = (card, col) => {
-      const ask = col.dataset.col === 'ask';
-      (ask ? $('.kan__list', col) : home.get(card)).append(card);
-      $('[data-ask]', card).textContent = ask ? 'Put it back' : 'Ask about this';
-      mail();
-    };
-    kan.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-ask]');
-      if (!b) return;
-      const card = b.closest('.kcard');
-      move(card, card.closest('[data-col="ask"]') ? home.get(card).closest('[data-col]') : $('[data-col="ask"]', kan));
-      b.focus();
-    });
-    if (fine) {
-      kan.classList.add('is-fine');
-      let d = null;
-      const colAt = (x, y) => cols.find((c) => { const r = c.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; });
-      kan.addEventListener('pointerdown', (e) => {
-        const card = e.target.closest('.kcard');
-        if (!card || e.target.closest('a, button[data-ask]') || e.button !== 0) return;
-        d = { card, x0: e.clientX, y0: e.clientY, lx: e.clientX, on: false, id: e.pointerId };
-      });
-      addEventListener('pointermove', (e) => {
-        if (!d || e.pointerId !== d.id) return;
-        const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
-        if (!d.on) {
-          if (Math.hypot(dx, dy) < 8) return;
-          d.on = true; d.card.classList.add('is-drag');
-          getSelection()?.removeAllRanges();
-        }
-        d.card.style.setProperty('--dx', dx + 'px');
-        d.card.style.setProperty('--dy', dy + 'px');
-        if (!still) d.card.style.setProperty('--ty', clamp((e.clientX - d.lx) * 1.2, -16, 16) + 'deg');
-        d.lx = e.clientX;
-        const over = colAt(e.clientX, e.clientY);
-        cols.forEach((c) => c.classList.toggle('is-over', c === over));
-      });
-      const end = (e) => {
-        if (!d || e.pointerId !== d.id) return;
-        const { card, on } = d; d = null;
-        cols.forEach((c) => c.classList.remove('is-over'));
-        if (!on) return;
-        card.classList.remove('is-drag');
-        ['--dx', '--dy', '--ty'].forEach((p) => card.style.removeProperty(p));
-        const eat = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; card.addEventListener('click', eat, { capture: true, once: true }); setTimeout(() => card.removeEventListener('click', eat, { capture: true }), 60);
-        const over = colAt(e.clientX, e.clientY);
-        if (over && over !== card.closest('[data-col]')) move(card, over);
-      };
-      addEventListener('pointerup', end);
-      addEventListener('pointercancel', end);
-      kan.addEventListener('dragstart', (e) => e.preventDefault());
-    }
-  }
   mail();
 
   /* ================= the guessing game ================= */
